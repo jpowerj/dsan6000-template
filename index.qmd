@@ -1,0 +1,199 @@
+---
+title: "Predicting Poverty and Wealth From Mobile Phone Metadata"
+author:
+  - name: Joshua Blumenstock
+    affiliation: Information School, University of Washington, Seattle, WA, USA
+    email: joshblum@uw.edu
+    corresponding: true
+  - name: Gabriel Cadamuro
+    affiliation: Department of Computer Science and Engineering, University of Washington, Seattle, WA, USA
+  - name: Robert On
+    affiliation: School of Information, University of California, Berkeley, CA, USA
+date: 2026-12-13
+bibliography: DSAN6000_Project.bib
+format:
+  html:
+    toc: true
+    number-sections: false
+  pdf: default
+---
+
+<!-- SCAFFOLD ONLY. Paste the article text from your own copy into the
+     sections below. Notes in [brackets] are my own short summaries of what
+     each section covers, to help you place content. -->
+
+## Abstract
+
+<!-- Paste abstract here. -->
+
+ eliable, quantitative data on the economic
+characteristics of a country’s population are
+essential for sound economic policy and
+research. The geographic distribution of
+poverty and wealth is used to make de-
+cisions about resource allocation and provides
+a foundation for the study of inequality and the
+determinants of economic growth (1, 2). In devel-
+oping countries, however, the scarcity of reliable
+quantitative data represents a major challenge to
+policy-makers and researchers. In much of Africa,
+for instance, national statistics on economic pro-
+duction may be off by as much as 50% (3). Spa-
+tially disaggregated data, which are necessary
+for small-area statistics and which are used by
+both the private and public sector, often do not
+exist (4, 5).
+In wealthy nations, novel sources of passively
+collected data are enabling new approaches to
+demographic modeling and measurement (6–8).
+Data from social media and the “Internet of
+Things,” for instance, have been used to measure
+unemployment (9), electoral outcomes (10), and
+economic development (8). Although most com-
+parable sources of big data are scarce in the
+world’s poorest nations, mobile phones are a no-
+table exception: They are used by 3.4 billion
+individuals worldwide and are becoming increas-
+ingly ubiquitous in developing regions (11).
+Here we examine the extent to which anonymized
+data from mobile phone networks can be used to
+predict the poverty and wealth of individual
+subscribers, as well as to create high-resolution
+maps of the geographic distribution of wealth.
+That this may prove fruitful is motivated by the
+fact that mobile phone data capture rich infor-
+mation, not only on the frequency and timing of
+communication events (12) but also reflecting
+the intricate structure of an individual’s social
+network (13, 14), patterns of travel and location
+choice (15–17), and histories of consumption and
+expenditure. Regionally aggregated measures of
+phone penetration and use have also been shown
+to correlate with regionally aggregated popula-
+tion statistics from censuses and household sur-
+veys (8, 18, 19).
+Our approach is different from prior work that
+has examined the relation between regional wealth
+and regional phone use, as we focus on under-
+standing how the digital footprints of a single indi-
+vidual can be used to accurately predict that same
+individual’s socioeconomic characteristics. This
+distinction is a scientific one, which also has sev-
+eral important implications: First, it allows for
+the method to be used in contexts for which recent
+census or household survey data are unavailable.
+Second, when an authoritative source of data does
+exist, it can be used to more objectively validate or
+refute the model’s predictions. This limits the
+likelihood that the model is overfit on data from
+a single source, which is otherwise difficult to
+control, even with careful cross-validation (20).
+Third, our approach allows for a broad class of
+potential applications that require inferences
+about specific individuals instead of census tracts.
+As we discuss in the supplementary materials
+(section 6), future iterations of this approach could
+help to improve the targeting of humanitarian
+aid and social welfare, disseminate information
+to vulnerable populations, and measure the ef-
+fects of policy interventions.
+For this study, we used an anonymized data-
+base containing records of billions of interactions
+on Rwanda’s largest mobile phone network and
+supplemented this with follow-up phone surveys
+of a geographically stratified random sample of
+856 individual subscribers. Upon contacting and
+surveying each of these individuals, we received
+informed consent to merge their survey responses
+with the mobile phone transaction database. The
+surveys solicited no personally identifying in-
+formation but contained questions on asset owner-
+ship, housing characteristics, and several other
+basic welfare indicators. From these data, we
+constructed a composite wealth index using the
+first principal component of several survey re-
+sponses related to wealth (21, 22) (supplemen-
+tary materials section 1D). For each of the 856
+respondents, we thus have ~75 survey responses,
+as well as the historical records of thousands of
+phone-based interactions such as calls and text
+messages (Table 1).
+We use the merged data from this sample of
+856 phone survey respondents to show that a
+mobile phone subscriber’s wealth can be pre-
+dicted from his or her historical patterns of
+phone use (Fig. 1A) (cross-validated correlation
+coefficient r = 0.68). Our approach to modeling
+combines feature engineering with feature selec-
+tion by first transforming each person’s mobile
+phone transaction logs into a large set of quan-
+titative metrics and then winnowing out metrics
+
+## Data and methods
+
+<!-- [Covers: feature engineering from call records, elastic net selection,
+     cross-validation, alternative models in supplement.]
+     Paste text here. -->
+
+### Summary of data sets
+
+| Summary statistic | Phone survey | Call detail records | DHS (2007) | DHS (2010) |
+|---|---|---|---|---|
+| Number of unique individuals | 856 | 1.5 million | 7377 | 12,792 |
+| Data collection period | July 2009 | May 2008–May 2009 | Dec. 2007–Apr. 2008 | Sept. 2010–Mar. 2011 |
+| Number of questions in survey | 75 | N/A | 1615 | 3396 |
+| Primary geographic units | 30 districts | 30 districts | 30 districts | 30 districts |
+| Secondary geographic units | 300 cell towers | 300 cell towers | 247 clusters | 492 clusters |
+
+: Summary statistics for the primary data sets. {#tbl-data}
+
+## Results
+
+### Predicting individual survey responses
+
+<!-- [Covers: composite wealth index prediction (cross-validated r = 0.68);
+     asset-ownership and poverty-identification AUCs.]
+     Paste text here. -->
+
+![Predicting survey responses with phone data: (A) predicted vs. actual wealth, (B) ROC curves for asset ownership, (C) ROC curves for identifying the poor.](figures/fig1.png){#fig-survey fig-alt="Scatterplot with two ROC-curve insets"}
+
+See @fig-survey.
+
+### High-resolution maps of wealth
+
+<!-- [Covers: out-of-sample predictions for 1.5M subscribers; cell-level and
+     microregion maps.] Paste text here. -->
+
+![High-resolution maps of poverty and wealth built from call records of 1.5 million subscribers; inset shows a 1-km² Voronoi region.](figures/fig2.png){#fig-map fig-alt="Map of Rwanda shaded by predicted wealth"}
+
+### Comparison with government survey data
+
+<!-- [Covers: district-level and cluster-level correlations with the DHS;
+     electrification; night-light check in Kigali; comparison with 2007 DHS.]
+     Paste text here. -->
+
+![Comparison of phone-based wealth predictions with DHS data at district and cluster level.](figures/fig3.png){#fig-dhs fig-alt="Paired maps and scatterplots comparing predicted and DHS wealth"}
+
+## Discussion
+
+<!-- [Covers: low-cost interim statistics; cost and time vs. household
+     surveys; privacy and operator-data challenges; applications.]
+     Paste text here. -->
+
+## Data and code availability
+
+<!-- Paste from the Acknowledgments of your copy. The article points to an
+     ICPSR deposit: https://doi.org/10.3886/E50592V2 -->
+
+## Acknowledgments
+
+<!-- Paste from your copy. -->
+
+## Supplementary materials
+
+<!-- Materials and Methods; Figs. S1–S8; Table S1; References 30–51. -->
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
