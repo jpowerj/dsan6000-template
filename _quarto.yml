@@ -5,7 +5,7 @@ project:
 manuscript:
   article: index.qmd
   code-links:
-    # - repo
+    - repo
     - text: Use This Template
       icon: box-arrow-up-right
       href: https://github.com/new?template_name=dsan5650-project-deconfounding&template_owner=jpowerj
