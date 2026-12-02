@@ -2,15 +2,15 @@
 title: "Predicting Poverty and Wealth From Mobile Phone Metadata"
 author:
   - name: Joshua Blumenstock
-    affiliation: Information School, University of Washington, Seattle, WA, USA
+    affiliation: University of Washington
     email: joshblum@uw.edu
     corresponding: true
   - name: Gabriel Cadamuro
-    affiliation: Department of Computer Science and Engineering, University of Washington, Seattle, WA, USA
+    affiliation: University of Washington
   - name: Robert On
-    affiliation: School of Information, University of California, Berkeley, CA, USA
+    affiliation: University of California, Berkeley
 abstract: |
-  Accurate and timely estimates of population characteristics are a critical input to social and economic research and policy. In industrialized economies, novel sources of data are enabling new approaches to demographic profiling, but in developing countries, fewer sources of big data exist. We show that an individual’s past history of mobile phone use can be used to infer his or her socioeconomic status. Furthermore, we demonstrate that the predicted attributes of millions of individuals can, in turn, accurately reconstruct the distribution of wealth of an entire nation or to infer the asset distribution of microregions composed of just a few households. In resource-constrained environments where censuses and household surveys are rare, this approach creates an option for gathering localized and timely information at a fraction of the cost of traditional methods.
+  Accurate and timely estimates of population characteristics are a critical input to social and economic research and policy. In industrialized economies, novel sources of data are enabling new approaches to demographic profiling, but in developing countries, fewer sources of big data exist. We show that an individual's past history of mobile phone use can be used to infer his or her socioeconomic status. Furthermore, we demonstrate that the predicted attributes of millions of individuals can, in turn, accurately reconstruct the distribution of wealth of an entire nation or to infer the asset distribution of microregions composed of just a few households. In resource-constrained environments where censuses and household surveys are rare, this approach creates an option for gathering localized and timely information at a fraction of the cost of traditional methods.
 date: 2026-12-13
 bibliography: DSAN6000_Project.bib
 title-block-banner: "#041e42"
@@ -19,65 +19,16 @@ title-block-banner-color: "white"
 
 ## Introduction
 
-Reliable, quantitative data on the economic
-characteristics of a country’s population are
-essential for sound economic policy and
-research. The geographic distribution of
-poverty and wealth is used to make de-
-cisions about resource allocation and provides
-a foundation for the study of inequality and the
-determinants of economic growth (1, 2). In devel-
-oping countries, however, the scarcity of reliable
-quantitative data represents a major challenge to
-policy-makers and researchers. In much of Africa,
-for instance, national statistics on economic pro-
-duction may be off by as much as 50% (3). Spa-
-tially disaggregated data, which are necessary
-for small-area statistics and which are used by
-both the private and public sector, often do not
-exist (4, 5).
-In wealthy nations, novel sources of passively
-collected data are enabling new approaches to
-demographic modeling and measurement (6–8).
-Data from social media and the “Internet of
-Things,” for instance, have been used to measure
-unemployment (9), electoral outcomes (10), and
-economic development (8). Although most com-
-parable sources of big data are scarce in the
-world’s poorest nations, mobile phones are a no-
-table exception: They are used by 3.4 billion
-individuals worldwide and are becoming increas-
-ingly ubiquitous in developing regions (11).
-Here we examine the extent to which anonymized
-data from mobile phone networks can be used to
-predict the poverty and wealth of individual
-subscribers, as well as to create high-resolution
-maps of the geographic distribution of wealth.
-That this may prove fruitful is motivated by the
-fact that mobile phone data capture rich infor-
-mation, not only on the frequency and timing of
-communication events (12) but also reflecting
-the intricate structure of an individual’s social
-network (13, 14), patterns of travel and location
-choice (15–17), and histories of consumption and
-expenditure. Regionally aggregated measures of
-phone penetration and use have also been shown
-to correlate with regionally aggregated popula-
-tion statistics from censuses and household sur-
-veys (8, 18, 19).
-Our approach is different from prior work that
-has examined the relation between regional wealth
-and regional phone use, as we focus on under-
-standing how the digital footprints of a single indi-
-vidual can be used to accurately predict that same
-individual’s socioeconomic characteristics. This
-distinction is a scientific one, which also has sev-
-eral important implications: First, it allows for
-the method to be used in contexts for which recent
-census or household survey data are unavailable.
+Reliable, quantitative data on the economic characteristics of a country's population are essential for sound economic policy and research. The geographic distribution of poverty and wealth is used to make decisions about resource allocation and provides a foundation for the study of inequality and the determinants of economic growth (1, 2). In developing countries, however, the scarcity of reliable quantitative data represents a major challenge to policy-makers and researchers. In much of Africa, for instance, national statistics on economic production may be off by as much as 50% (3). Spatially disaggregated data, which are necessary for small-area statistics and which are used by both the private and public sector, often do not exist (4, 5).
+
+In wealthy nations, novel sources of passively collected data are enabling new approaches to demographic modeling and measurement (6–8). Data from social media and the "Internet of Things," for instance, have been used to measure unemployment (9), electoral outcomes (10), and economic development (8). Although most comparable sources of big data are scarce in the world's poorest nations, mobile phones are a notable exception: They are used by 3.4 billion individuals worldwide and are becoming increasingly ubiquitous in developing regions (11).
+
+Here we examine the extent to which anonymized data from mobile phone networks can be used to predict the poverty and wealth of individual subscribers, as well as to create high-resolution maps of the geographic distribution of wealth. That this may prove fruitful is motivated by the fact that mobile phone data capture rich information, not only on the frequency and timing of communication events (12) but also reflecting the intricate structure of an individual's social network (13, 14), patterns of travel and location choice (15–17), and histories of consumption and expenditure. Regionally aggregated measures of phone penetration and use have also been shown to correlate with regionally aggregated population statistics from censuses and household surveys (8, 18, 19).
+
+Our approach is different from prior work that has examined the relation between regional wealth and regional phone use, as we focus on understanding how the digital footprints of a single individual can be used to accurately predict that same individual's socioeconomic characteristics. This distinction is a scientific one, which also has several important implications: First, it allows for the method to be used in contexts for which recent census or household survey data are unavailable.
 Second, when an authoritative source of data does
 exist, it can be used to more objectively validate or
-refute the model’s predictions. This limits the
+refute the model's predictions. This limits the
 likelihood that the model is overfit on data from
 a single source, which is otherwise difficult to
 control, even with careful cross-validation (20).
@@ -88,39 +39,13 @@ As we discuss in the supplementary materials
 (section 6), future iterations of this approach could
 help to improve the targeting of humanitarian
 aid and social welfare, disseminate information
-to vulnerable populations, and measure the ef-
-fects of policy interventions.
-For this study, we used an anonymized data-
-base containing records of billions of interactions
-on Rwanda’s largest mobile phone network and
-supplemented this with follow-up phone surveys
-of a geographically stratified random sample of
-856 individual subscribers. Upon contacting and
-surveying each of these individuals, we received
-informed consent to merge their survey responses
-with the mobile phone transaction database. The
-surveys solicited no personally identifying in-
-formation but contained questions on asset owner-
-ship, housing characteristics, and several other
-basic welfare indicators. From these data, we
-constructed a composite wealth index using the
-first principal component of several survey re-
-sponses related to wealth (21, 22) (supplemen-
-tary materials section 1D). For each of the 856
+to vulnerable populations, and measure the effects of policy interventions.
+
+For this study, we used an anonymized database containing records of billions of interactions on Rwanda's largest mobile phone network and supplemented this with follow-up phone surveys of a geographically stratified random sample of 856 individual subscribers. Upon contacting and surveying each of these individuals, we received informed consent to merge their survey responses with the mobile phone transaction database. The surveys solicited no personally identifying information but contained questions on asset ownership, housing characteristics, and several other basic welfare indicators. From these data, we constructed a composite wealth index using the first principal component of several survey responses related to wealth (21, 22) (supplementary materials section 1D). For each of the 856
 respondents, we thus have ~75 survey responses,
 as well as the historical records of thousands of
 phone-based interactions such as calls and text
 messages (Table 1).
-We use the merged data from this sample of
-856 phone survey respondents to show that a
-mobile phone subscriber’s wealth can be pre-
-dicted from his or her historical patterns of
-phone use (Fig. 1A) (cross-validated correlation
-coefficient r = 0.68). Our approach to modeling
-combines feature engineering with feature selec-
-tion by first transforming each person’s mobile
-phone transaction logs into a large set of quan-
-titative metrics and then winnowing out metrics
 
 ## Data and Methods
 
@@ -134,14 +59,21 @@ titative metrics and then winnowing out metrics
 
 : Summary statistics for the primary data sets. {#tbl-data}
 
-
-that are not predictive of wealth. The first step
+We use the merged data from this sample of 856 phone survey respondents to show that a
+mobile phone subscriber's wealth can be pre-
+dicted from his or her historical patterns of
+phone use (Fig. 1A) (cross-validated correlation
+coefficient r = 0.68). Our approach to modeling
+combines feature engineering with feature selec-
+tion by first transforming each person's mobile
+phone transaction logs into a large set of quan-
+titative metrics and then winnowing out metrics that are not predictive of wealth. The first step
 employs a structured, combinatorial method to
 automatically generate several thousand metrics
 from the phone logs that quantify factors such as
 the total volume, intensity, timing, and direc-
 tionality of communication; the structure of the
-individual’s contact network; patterns of mobil-
+individual's contact network; patterns of mobil-
 ity and migration based on geospatial markers
 in the data; and so forth. The second step uses
 “elastic net” regularization to eliminate irrelevant
@@ -159,6 +91,7 @@ two-step approach to feature engineering and
 model selection performs significantly better than
 a more intuitive approach based on a small num-
 ber of hand-crafted metrics (table S1).
+
 In addition to predicting composite wealth,
 this same approach can be used to estimate, with
 varying degrees of accuracy, how a phone survey
@@ -176,8 +109,7 @@ the sample who are living below a relative poverty
 threshold (AUC = 0.72 to 0.81) (Fig. 1C). With
 further refinement, such methods could prove
 useful to policy-makers and organizations that
-target resources to the extreme poor (25) (supple-
-mentary materials section 6).
+target resources to the extreme poor (25) (supplementary materials section 6).
 
 ## Results
 
@@ -188,9 +120,9 @@ not the focus of our analysis, we note discernible
 patterns in the set of features identified as the
 best joint predictors of these different response
 variables. For instance, features related to an indi-
-vidual’s patterns of mobility are generally predic-
+vidual's patterns of mobility are generally predic-
 tive of motorcycle ownership, whereas factors
-related to an individual’s position within his or
+related to an individual's position within his or
 her social network are more useful in predicting poverty and wealth (fig. S3). These results suggest
 that our approach might be generalized to predict
 a broader class of survey responses, such as the
@@ -211,7 +143,7 @@ spatial granularity (Fig. 2). Whereas public data
 from Rwanda are only accurate at the level of the
 district (of which there are 30), the phone data
 can be used to infer characteristics of each of
-Rwanda’s 2148 cells, as well as small micro-
+Rwanda's 2148 cells, as well as small micro-
 regions of just a few mobile subscribers (Fig. 2,
 bottom right inset).
 The accuracy of these microregional wealth
@@ -226,7 +158,7 @@ truth” data collected by the Rwandan government
 (Fig. 3B). The former estimates are computed by
 averaging predicted wealth across the thousands
 of individual mobile phone–based predictions in
-each of Rwanda’s 30 districts; the latter estimates
+each of Rwanda's 30 districts; the latter estimates
 are calculated using data from a nationally repre-
 sentative Demographic and Health Survey (DHS)
 of 12,792 households, conducted in person by the
@@ -238,7 +170,7 @@ households that report owning a mobile phone
 (r = 0.917) or from all households in the survey
 (r = 0.916). As we discuss in the supplementary
 materials (section 5A), the first correlation shows
-that the model’s out-of-sample predictions are rep-
+that the model's out-of-sample predictions are rep-
 resentative of the population of Rwandan mobile
 phone owners. The second correlation indicates
 that in countries like Rwanda, where patterns of
